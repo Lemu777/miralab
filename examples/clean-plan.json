@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {"op": "dedup", "keys": null, "keep": "first"},
+    {"op": "missing", "col": "group", "tokens": ["unknown", ""], "action": "drop_rows"},
+    {"op": "missing", "col": "age", "tokens": ["-999", ""], "action": "flag"},
+    {"op": "outlier", "col": "bp", "rule": "iqr", "k": 1.5, "action": "flag"},
+    {"op": "coerce", "col": "age", "to": "int", "on_fail": "keep"}
+  ]
+}
